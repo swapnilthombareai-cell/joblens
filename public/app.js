@@ -96,15 +96,20 @@ async function detectMode() {
     const badge = document.querySelector('.demo-badge');
     if (badge) {
       if (data.mode === 'live') {
-        badge.textContent = '🟢 Live';
-        badge.title = 'Connected to JSearch API — real-time job listings';
+        badge.innerHTML = '<span class="demo-dot" style="background:#22c55e"></span> Live';
         badge.style.borderColor = '#22c55e';
       } else {
-        badge.textContent = '● Demo Mode';
-        badge.title = 'Using sample data — set JSEARCH_API_KEY for live jobs';
+        badge.innerHTML = '<span class="demo-dot"></span> Demo Mode';
       }
+      badge.style.opacity = '1';
     }
-  } catch (e) { /* ignore */ }
+  } catch (e) {
+    const badge = document.querySelector('.demo-badge');
+    if (badge) {
+      badge.innerHTML = '<span class="demo-dot"></span> Demo Mode';
+      badge.style.opacity = '1';
+    }
+  }
 }
 
 // ─── NAVIGATION ─────────────────────────────────────────

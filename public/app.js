@@ -93,7 +93,7 @@ async function detectMode() {
   try {
     const res = await fetch('/api/mode');
     const data = await res.json();
-    const badge = document.querySelector('.mode-badge');
+    const badge = document.querySelector('.demo-badge');
     if (badge) {
       if (data.mode === 'live') {
         badge.textContent = '🟢 Live';

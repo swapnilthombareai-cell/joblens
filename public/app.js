@@ -86,6 +86,25 @@ function init() {
   setupSorting();
   setupModal();
   updateShortlistUI();
+  detectMode();
+}
+
+async function detectMode() {
+  try {
+    const res = await fetch('/api/mode');
+    const data = await res.json();
+    const badge = document.querySelector('.mode-badge');
+    if (badge) {
+      if (data.mode === 'live') {
+        badge.textContent = '🟢 Live';
+        badge.title = 'Connected to JSearch API — real-time job listings';
+        badge.style.borderColor = '#22c55e';
+      } else {
+        badge.textContent = '● Demo Mode';
+        badge.title = 'Using sample data — set JSEARCH_API_KEY for live jobs';
+      }
+    }
+  } catch (e) { /* ignore */ }
 }
 
 // ─── NAVIGATION ─────────────────────────────────────────

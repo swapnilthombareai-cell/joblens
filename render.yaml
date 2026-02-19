@@ -1,0 +1,14 @@
+# render.yaml — Blueprint for Render deployment
+services:
+  - type: web
+    name: joblens
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
